@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DigiTraceX | Batch Traceability for Textile & Footwear Manufacturers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #f0f0f0; line-height: 1.6; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 5%; background: rgba(10,10,10,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #1e1e1e; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .logo span { color: #6366f1; }
+    .nav-cta { background: #6366f1; color: #fff; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: #4f46e5; }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 5% 80px; background: radial-gradient(ellipse at 50% 30%, #1a1040 0%, #0a0a0a 70%); }
+    .badge { display: inline-block; background: #1e1b4b; color: #a5b4fc; padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 24px; border: 1px solid #3730a3; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15; max-width: 820px; margin-bottom: 20px; letter-spacing: -1px; }
+    .hero h1 span { color: #6366f1; }
+    .hero p { font-size: 1.05rem; color: #a0a0a0; max-width: 600px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 560px; }
+    .hero-form input { flex: 1; min-width: 220px; padding: 14px 18px; border-radius: 10px; border: 1px solid #2a2a2a; background: #141414; color: #fff; font-size: 0.95rem; outline: none; transition: border 0.2s; }
+    .hero-form input:focus { border-color: #6366f1; }
+    .hero-form button { padding: 14px 24px; background: #6366f1; color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    .hero-form button:hover { background: #4f46e5; }
+    .hero-form button:disabled { background: #3a3a5c; cursor: not-allowed; }
+    .hero-note { margin-top: 14px; font-size: 0.82rem; color: #555; }
+    .dev-notice { margin-top: 20px; padding: 10px 20px; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; font-size: 0.8rem; color: #666; max-width: 520px; }
+    .dev-notice span { color: #a5b4fc; }
+    .trust { background: #0f0f0f; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 20px 5%; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 8px; color: #666; font-size: 0.82rem; }
+    .trust-item .dot { width: 8px; height: 8px; background: #6366f1; border-radius: 50%; flex-shrink: 0; }
+    section { padding: 80px 5%; }
+    .section-label { text-align: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: #6366f1; text-transform: uppercase; margin-bottom: 14px; }
+    .section-title { text-align: center; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; max-width: 700px; margin: 0 auto 16px; letter-spacing: -0.5px; }
+    .section-sub { text-align: center; color: #777; font-size: 1rem; max-width: 580px; margin: 0 auto 60px; line-height: 1.7; }
+    .problem { background: #0a0a0a; }
+    .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .pain-card { background: #111; border: 1px solid #1e1e1e; border-radius: 16px; padding: 28px 24px; }
+    .pain-icon { font-size: 2rem; margin-bottom: 16px; }
+    .pain-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .pain-card p { font-size: 0.9rem; color: #777; line-height: 1.6; }
+    .eu-dpp { background: linear-gradient(135deg, #0c1220 0%, #0a0a0a 100%); border-top: 1px solid #1a2a3a; border-bottom: 1px solid #1a2a3a; }
+    .eu-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .eu-left h2 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 800; margin-bottom: 16px; line-height: 1.3; }
+    .eu-left h2 span { color: #60a5fa; }
+    .eu-left p { color: #777; font-size: 0.95rem; line-height: 1.8; margin-bottom: 16px; }
+    .eu-tag { display: inline-block; padding: 5px 14px; background: #0d2137; color: #60a5fa; border: 1px solid #1e3a5f; border-radius: 50px; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px; margin-right: 8px; }
+    .eu-right { background: #111; border: 1px solid #1e3a5f; border-radius: 16px; padding: 32px 28px; }
+    .eu-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
+    .eu-item:last-child { margin-bottom: 0; }
+    .eu-icon { width: 36px; height: 36px; background: #0d2137; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .eu-item-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .eu-item-text p { font-size: 0.82rem; color: #666; line-height: 1.5; }
+    .solution { background: #0c0c14; }
+    .steps { display: flex; justify-content: center; flex-wrap: wrap; max-width: 960px; margin: 0 auto; }
+    .step { flex: 1; min-width: 200px; text-align: center; padding: 0 20px; position: relative; }
+    .step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 26px; font-size: 1.4rem; color: #3730a3; }
+    .step-num { width: 56px; height: 56px; background: #1e1b4b; border: 2px solid #3730a3; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto 16px; }
+    .step h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.82rem; color: #666; }
+    .industries { background: #0a0a0a; }
+    .ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
+    .ind-card { background: #111; border: 1px solid #1e1e1e; border-radius: 14px; padding: 28px 22px; transition: border-color 0.2s, transform 0.2s; }
+    .ind-card:hover { border-color: #6366f1; transform: translateY(-4px); }
+    .ind-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .ind-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .ind-card p { font-size: 0.85rem; color: #666; line-height: 1.6; }
+    .ind-tag { display: inline-block; margin-top: 14px; padding: 4px 12px; background: #1e1b4b; color: #a5b4fc; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+    .features { background: #0c0c14; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .feat-card { background: #111; border: 1px solid #1e1e1e; border-radius: 16px; padding: 28px 24px; }
+    .feat-icon { width: 44px; height: 44px; background: #1e1b4b; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 18px; }
+    .feat-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+    .feat-card p { font-size: 0.85rem; color: #666; line-height: 1.6; }
+    .pilot { background: linear-gradient(135deg, #1e1b4b 0%, #0c0c14 100%); border-top: 1px solid #2a2763; border-bottom: 1px solid #2a2763; text-align: center; padding: 80px 5%; }
+    .pilot h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 16px; }
+    .pilot p { color: #a0a0a0; max-width: 560px; margin: 0 auto 16px; line-height: 1.7; }
+    .pilot-dev { font-size: 0.82rem; color: #555; margin: 0 auto 36px; max-width: 480px; font-style: italic; }
+    .pilot-dev span { color: #a5b4fc; }
+    .pilot-slots { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 40px; }
+    .slot .num { font-size: 2.4rem; font-weight: 800; color: #6366f1; }
+    .slot .label { font-size: 0.8rem; color: #666; margin-top: 4px; }
+    .founder { background: #0a0a0a; }
+    .founder-card { max-width: 720px; margin: 0 auto; background: #111; border: 1px solid #1e1e1e; border-radius: 20px; padding: 44px 40px; display: flex; gap: 36px; align-items: flex-start; }
+    .founder-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #3730a3); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+    .founder-info h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .founder-role { color: #6366f1; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; }
+    .founder-info p { color: #777; font-size: 0.9rem; line-height: 1.8; margin-bottom: 16px; }
+    .founder-link { display: inline-flex; align-items: center; gap: 8px; color: #a5b4fc; font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1px solid #3730a3; padding: 8px 16px; border-radius: 8px; transition: background 0.2s; }
+    .founder-link:hover { background: #1e1b4b; }
+    .signup { background: #0c0c14; }
+    .form-box { background: #111; border: 1px solid #1e1e1e; border-radius: 20px; padding: 48px 40px; max-width: 600px; margin: 0 auto; }
+    .form-box h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .form-box > p { color: #666; text-align: center; margin-bottom: 32px; font-size: 0.9rem; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: #ccc; }
+    .form-group input, .form-group select { width: 100%; padding: 13px 16px; background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 10px; color: #fff; font-size: 0.9rem; font-family: inherit; outline: none; transition: border 0.2s; }
+    .form-group input:focus, .form-group select:focus { border-color: #6366f1; }
+    .form-group select option { background: #111; }
+    .submit-btn { width: 100%; padding: 15px; background: #6366f1; color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+    .submit-btn:hover { background: #4f46e5; }
+    .submit-btn:disabled { background: #3a3a5c; cursor: not-allowed; }
+    .form-status { text-align: center; margin-top: 16px; padding: 14px; border-radius: 10px; font-size: 0.9rem; display: none; line-height: 1.6; }
+    .form-status.success { background: #0d2b1a; color: #4ade80; border: 1px solid #166534; display: block; }
+    .form-status.error { background: #2b0d0d; color: #f87171; border: 1px solid #991b1b; display: block; }
+    .form-dev-note { text-align: center; font-size: 0.8rem; color: #555; margin-top: 12px; font-style: italic; }
+    .form-dev-note span { color: #a5b4fc; }
+    .form-privacy { text-align: center; font-size: 0.78rem; color: #444; margin-top: 10px; }
+    footer { background: #080808; border-top: 1px solid #1a1a1a; text-align: center; padding: 32px 5%; color: #444; font-size: 0.85rem; }
+    footer span { color: #6366f1; }
+    @media (max-width: 700px) {
+      .eu-inner { grid-template-columns: 1fr; gap: 28px; }
+      .step:not(:last-child)::after { display: none; }
+      .form-box { padding: 32px 22px; }
+      .trust { gap: 20px; }
+      .pilot-slots { gap: 24px; }
+      .founder-card { flex-direction: column; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Digi<span>TraceX</span></div>
+  <a href="#signup" class="nav-cta">Apply for Pilot →</a>
+</nav>
+
+<section class="hero">
+  <div class="badge">🚀 Founding Manufacturer Program — 10 Slots Available</div>
+  <h1>Batch Traceability Platform <span>Being Built</span> for Textile & Footwear Manufacturers</h1>
+  <p>We are onboarding founding manufacturers to co-build a simple, audit-ready digital traceability system aligned with BIS, export buyer, and upcoming EU compliance requirements.</p>
+  <form class="hero-form" id="heroForm">
+    <input type="email" id="hero-email" placeholder="Enter your work email" required />
+    <button type="submit" id="heroBtn">Apply for Founding Manufacturer Program →</button>
+  </form>
+  <p class="hero-note">🎯 10 founding manufacturers selected for pilot collaboration.</p>
+  <div class="dev-notice"><span>Platform currently in development</span> — pilot partners will directly influence feature design.</div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><div class="dot"></div>Designed for BIS QCO Documentation</div>
+  <div class="trust-item"><div class="dot"></div>Supports Export Buyer Audit Requirements</div>
+  <div class="trust-item"><div class="dot"></div>Built for EU Traceability Readiness</div>
+  <div class="trust-item"><div class="dot"></div>No ERP Integration Required</div>
+  <div class="trust-item"><div class="dot"></div>Factory-Friendly Implementation</div>
+</div>
+
+<section class="problem">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Paper Batch Records Are Costing You Orders</h2>
+  <p class="section-sub">Every audit, rejection, or recall starts with the same question: "Which batches are affected?" Without a digital system, that answer takes days.</p>
+  <div class="pain-grid">
+    <div class="pain-card"><div class="pain-icon">📋</div><h3>Audits Take Days, Not Minutes</h3><p>Hunting through clipboards, Excel sheets, and filing cabinets during a BIS or buyer audit is slow, error-prone, and costly.</p></div>
+    <div class="pain-card"><div class="pain-icon">🎨</div><h3>Dye Lot & Material Mix-Ups</h3><p>Without batch tracking, fabric rolls and dye lots get mixed — leading to shade variation, quality rejections, and expensive rework.</p></div>
+    <div class="pain-card"><div class="pain-icon">🌍</div><h3>Export Buyers Demand Proof</h3><p>International brands require digital traceability from raw material to finished goods. Without it, you risk losing export orders entirely.</p></div>
+    <div class="pain-card"><div class="pain-icon">⚠️</div><h3>BIS QCO Is Now Mandatory</h3><p>Footwear manufacturers must maintain batch records for ISI certification. Paper records don't hold up during regulatory inspections.</p></div>
+  </div>
+</section>
+
+<section class="eu-dpp">
+  <div class="section-label">Upcoming EU Compliance</div>
+  <div class="eu-inner">
+    <div class="eu-left">
+      <h2>Preparing for the EU <span>Digital Product Passport</span> (DPP)</h2>
+      <p>The EU is introducing Digital Product Passport frameworks requiring product-level traceability and sustainability transparency across supply chains.</p>
+      <p>Indian exporters supplying to EU brands will increasingly be asked to provide digital traceability data — not just paper records.</p>
+      <p>BatchTrace is being developed to help manufacturers prepare early, before compliance becomes mandatory.</p>
+      <div style="margin-top:20px;"><span class="eu-tag">🇪🇺 EU DPP Ready</span><span class="eu-tag">♻️ Sustainability Traceability</span><span class="eu-tag">📦 Product-Level Data</span></div>
+    </div>
+    <div class="eu-right">
+      <div class="eu-item"><div class="eu-icon">📅</div><div class="eu-item-text"><h4>Coming Soon for Textile & Footwear</h4><p>EU DPP regulations are being phased in — textile and footwear are priority sectors.</p></div></div>
+      <div class="eu-item"><div class="eu-icon">🔗</div><div class="eu-item-text"><h4>Digital Batch Data Required</h4><p>Buyers will require machine-readable traceability records — not PDFs or paper.</p></div></div>
+      <div class="eu-item"><div class="eu-icon">🚀</div><div class="eu-item-text"><h4>Start Building Your Trail Now</h4><p>Manufacturers who begin digital batch recording today will have a competitive edge when DPP lands.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="solution">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Designed to Trace Every Batch — Raw Material to Finished Goods</h2>
+  <p class="section-sub">A simple 4-step process being designed to replace paper records with a searchable, audit-ready digital trail.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">📦</div><h3>Designed to Log Incoming Batches</h3><p>Record raw material batches on arrival with supplier details.</p></div>
+    <div class="step"><div class="step-num">🏭</div><h3>Designed to Link Production</h3><p>Each production batch links to exact raw material batches — timestamped.</p></div>
+    <div class="step"><div class="step-num">✅</div><h3>Designed to Attach QC Records</h3><p>Log quality checks and approvals directly against each batch.</p></div>
+    <div class="step"><div class="step-num">📄</div><h3>Designed to Generate Audit Reports</h3><p>Complete trace reports for BIS, buyers, or sustainability auditors instantly.</p></div>
+  </div>
+</section>
+
+<section class="industries">
+  <div class="section-label">Who It's For</div>
+  <h2 class="section-title">Built for Your Industry</h2>
+  <p class="section-sub">Being designed for the compliance and traceability challenges of Indian textile and footwear manufacturers.</p>
+  <div class="ind-grid">
+    <div class="ind-card"><div class="ind-icon">🧵</div><h3>Textile Mills & Fabric Manufacturers</h3><p>Track yarn lots, dye batches, and finished fabric rolls. Prove OEKO-TEX or organic cotton sourcing to international buyers.</p><span class="ind-tag">Tiruppur · Surat · Coimbatore</span></div>
+    <div class="ind-card"><div class="ind-icon">👗</div><h3>Garment Exporters</h3><p>Link cut-to-pack batches to fabric rolls and trims. Provide H&M, Zara, or Nike with the digital traceability they demand.</p><span class="ind-tag">Bengaluru · Chennai · NCR</span></div>
+    <div class="ind-card"><div class="ind-icon">👟</div><h3>Footwear Manufacturers</h3><p>Maintain BIS QCO-compliant batch records. Stay ISI-certified without paperwork stress.</p><span class="ind-tag">Agra · Kanpur · Chennai</span></div>
+    <div class="ind-card"><div class="ind-icon">🥾</div><h3>Leather Goods & Accessories</h3><p>Track leather batch grades, tanning lot numbers, and hardware batches from purchase to export.</p><span class="ind-tag">Kolkata · Ambur · Kanpur</span></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-label">Planned Features</div>
+  <h2 class="section-title">Everything You Need. Nothing You Don't.</h2>
+  <p class="section-sub">Being designed for factory teams — not IT departments. Simple enough for a production supervisor from day one.</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">🔎</div><h3>Bi-Directional Trace</h3><p>Trace forward to customer shipment or backward to raw material supplier in seconds.</p></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><h3>One-Click Audit Reports</h3><p>Generate batch history reports for BIS, export buyer audits, or sustainability certifications instantly.</p></div>
+    <div class="feat-card"><div class="feat-icon">📱</div><h3>Mobile-First Entry</h3><p>Factory floor workers log batch data from any phone or tablet — no laptops required.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔗</div><h3>Supplier Batch Linking</h3><p>Connect every production batch to its exact supplier, invoice, and raw material lot.</p></div>
+    <div class="feat-card"><div class="feat-icon">🚨</div><h3>Recall Readiness</h3><p>Instantly identify all affected batches and shipments when a quality issue is found.</p></div>
+    <div class="feat-card"><div class="feat-icon">🇪🇺</div><h3>EU DPP Ready Architecture</h3><p>Architecture being designed to align with EU Digital Product Passport data requirements.</p></div>
+  </div>
+</section>
+
+<section class="pilot">
+  <h2>Join the Founding Manufacturer Program</h2>
+  <p>We are collaborating with 10 founding manufacturers to design and pilot the first version of BatchTrace. Selected partners will receive priority access, direct feature input, and early pricing advantages.</p>
+  <p class="pilot-dev"><span>Platform currently in development</span> — pilot partners will directly influence feature design.</p>
+  <div class="pilot-slots">
+    <div class="slot"><div class="num">10</div><div class="label">Founding Partner Slots</div></div>
+    <div class="slot"><div class="num">3</div><div class="label">Months Free Access</div></div>
+    <div class="slot"><div class="num">₹0</div><div class="label">No Credit Card</div></div>
+  </div>
+  <a href="#signup" class="nav-cta" style="font-size:1rem;padding:15px 36px;">Claim Your Founding Slot →</a>
+</section>
+
+<section class="founder">
+  <div class="section-label">About the Founder</div>
+  <div class="founder-card">
+    <div class="founder-avatar">C</div>
+    <div class="founder-info">
+      <h3>Chandan V</h3>
+      <div class="founder-role">Founder, DigiTraceX · Bengaluru, India</div>
+      <p>With a background in supply chain systems and compliance-driven manufacturing workflows, DigiTraceX was initiated to bridge the growing gap between factory operations and export compliance requirements.</p>
+      <p>Based in Bengaluru, DigiTraceX is working closely with Indian textile and footwear manufacturers to design a practical, affordable traceability system — built around real challenges on the factory floor.</p>
+      <a href="https://www.linkedin.com/in/chandan-v-gowda-815624238/" target="_blank" class="founder-link">🔗 Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="form-box">
+    <h2>Apply for Early Access</h2>
+    <p>Fill in your details — we'll reach out within 24 hours for your free onboarding call.</p>
+    <form id="leadForm">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="f_name" placeholder="Rajesh Kumar" required />
+      </div>
+      <div class="form-group">
+        <label>Work Email *</label>
+        <input type="email" id="f_email" placeholder="you@factory.com" required />
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp Number (Optional)</label>
+        <input type="tel" id="f_phone" placeholder="+91 XXXXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Company / Factory Name *</label>
+        <input type="text" id="f_company" placeholder="ABC Textiles Pvt Ltd" required />
+      </div>
+      <div class="form-group">
+        <label>City / Location *</label>
+        <input type="text" id="f_city" placeholder="Bengaluru, Karnataka" required />
+      </div>
+      <div class="form-group">
+        <label>What do you manufacture? *</label>
+        <select id="f_industry" required>
+          <option value="" disabled selected>Select your industry</option>
+          <option>Fabric / Textile Mill</option>
+          <option>Garments / Apparel Export</option>
+          <option>Leather Footwear</option>
+          <option>Rubber / Polymer Footwear</option>
+          <option>Sports Footwear</option>
+          <option>Leather Goods / Accessories</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>How do you currently manage batch records? *</label>
+        <select id="f_method" required>
+          <option value="" disabled selected>Select current method</option>
+          <option>Paper / Registers</option>
+          <option>Excel / Google Sheets</option>
+          <option>ERP (SAP, Tally, etc.)</option>
+          <option>Other Software</option>
+          <option>We don't track batches currently</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Are you currently exporting to EU? *</label>
+        <select id="f_eu" required>
+          <option value="" disabled selected>Select your export status</option>
+          <option>Yes, actively exporting to EU</option>
+          <option>No, not currently</option>
+          <option>Planning to within 12 months</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Apply for Founding Manufacturer Program →</button>
+    </form>
+    <div class="form-status" id="formStatus"></div>
+    <p class="form-dev-note"><span>Platform currently in development</span> — your inputs will directly shape what we build first.</p>
+    <p class="form-privacy">🔒 Your data is private. We will never spam or sell your information.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Digi Trace X</span> · Built for Textile & Footwear Manufacturers · Bengaluru, India</p>
+  <p style="margin-top:8px;">Questions? Email us at <span>info@digitracex.com</span></p>
+</footer>
+
+<script>
+  // ═══════════════════════════════════════════════════════
+  // STEP 1: Paste your Google Apps Script Web App URL below
+  // ═══════════════════════════════════════════════════════
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyoul10aOV3jotQaF0Wz4GvO8qISwpmPnFT8BWR9EM-eNecBF7TpG5OE8lm59tWck6-/exec";
+
+  function sendToSheet(data) {
+    return fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+  }
+
+  // Hero quick capture
+  document.getElementById("heroForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("heroBtn");
+    const email = document.getElementById("hero-email").value;
+    btn.textContent = "Saving...";
+    btn.disabled = true;
+    sendToSheet({
+      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      name: "", email: email, phone: "", company: "",
+      city: "", industry: "", current_method: "", eu_export: "",
+      source: "Hero Quick Capture"
+    }).finally(() => {
+      btn.textContent = "✅ Received! We will contact you soon.";
+      document.getElementById("hero-email").value = "";
+    });
+  });
+
+  // Main full form
+  document.getElementById("leadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("formStatus");
+
+    // Validate required fields
+    const name    = document.getElementById("f_name").value.trim();
+    const email   = document.getElementById("f_email").value.trim();
+    const company = document.getElementById("f_company").value.trim();
+    const city    = document.getElementById("f_city").value.trim();
+    const ind     = document.getElementById("f_industry").value;
+    const method  = document.getElementById("f_method").value;
+    const eu      = document.getElementById("f_eu").value;
+
+    if (!name || !email || !company || !city || !ind || !method || !eu) {
+      status.textContent = "⚠️ Please fill in all required fields.";
+      status.className = "form-status error";
+      return;
+    }
+
+    btn.textContent = "Submitting...";
+    btn.disabled = true;
+    status.className = "form-status";
+
+    const payload = {
+      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      name:    name,
+      email:   email,
+      phone:   document.getElementById("f_phone").value.trim(),
+      company: company,
+      city:    city,
+      industry:       ind,
+      current_method: method,
+      eu_export:      eu,
+      source: "Main Lead Form"
+    };
+
+    sendToSheet(payload).then(() => {
+      status.innerHTML = "✅ Application received!<br>We will contact you within 24 hours.";
+      status.className = "form-status success";
+      btn.textContent = "Application Submitted ✓";
+      document.getElementById("leadForm").reset();
+    }).catch(() => {
+      status.textContent = "⚠️ Something went wrong. Please try again or WhatsApp us directly.";
+      status.className = "form-status error";
+      btn.textContent = "Apply for Founding Manufacturer Program →";
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
